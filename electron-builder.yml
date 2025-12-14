@@ -1,0 +1,32 @@
+appId: com.platform.meld-tech
+productName: "Test Engine Admin"
+files:
+  - "app/dist-electron/**/*"
+  - "web/dist/**/*"
+extraResources:
+  - "/app/dist-electron/preload.cjs"
+  - from: .env
+    to: .env
+#  - from: web/dist
+#    to: web/dist
+mac:
+  target:
+    - target: dmg
+      arch: universal
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - ia32
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+        - ia32
+
+protocols:
+  - name: Meld-Tech Test Engine App
+    schemes:
+      - testenginemeldtech

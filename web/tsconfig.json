@@ -1,5 +1,16 @@
 {
   "files": [],
+  "compilerOptions": {
+    "types": ["../types.d.ts"],
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowJs": true,
+    "checkJs": true,        // enables IntelliSense & inline checking in JS
+    "allowSyntheticDefaultImports": true
+  },
+  //  "include": ["src"],
+  "exclude": ["../app"],
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
