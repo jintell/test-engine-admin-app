@@ -1,0 +1,12 @@
+@layer base {
+    * {
+        border-color: hsl(var(--border));
+    }
+
+    body {
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: var(--font-sans), system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+}

@@ -1,4 +1,4 @@
-import {useAuthStore} from "../../auth/authStore.ts";
+import {useAuthStore} from "@/auth/authStore.js";
 import {type JSX, useEffect} from "react";
 
 

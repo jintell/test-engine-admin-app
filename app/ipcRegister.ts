@@ -7,16 +7,16 @@ import {
     signOutHandler,
     userPermissionHandler
 } from "./handlers/authHandler.js";
-import {addTenant} from "./integration/tenantRoute.js";
 import {addTenantHandler, getTenantHandler, updateTenantHandler} from "./handlers/tenantHandler.js";
-import {TenantRequest, TenantUpdateRequest} from "./lib/model.js";
+import {getCountryHandler, getStateHandler} from "./handlers/locationHandler.js";
 
 export const registerHandlers = (mainWindow: BrowserWindow) => {
     registerAuthHandlers(mainWindow);
     registerTenantApiHandlers();
+    registerLocationApiHandlers();
 }
 
-const registerAuthHandlers = (mainWindow: BrowserWindow) => {
+const registerAuthHandlers = async (mainWindow: BrowserWindow) => {
     loadAuthUrlHandler("authOpenUrl");
     deepLinkEventHandler("deepLink", mainWindow);
     signOutHandler('logOutUser');
@@ -24,10 +24,16 @@ const registerAuthHandlers = (mainWindow: BrowserWindow) => {
     loadToken();
     scheduleAutoRefresh();
     loadUser("loadUser");
+    // clearStoredAuthToken();
 }
 
 const registerTenantApiHandlers = () => {
     getTenantHandler("loadTenant");
     addTenantHandler("addTenantUser");
     updateTenantHandler("updateTenantUser");
+}
+
+const registerLocationApiHandlers = () => {
+    getCountryHandler("loadCountry");
+    getStateHandler("loadStates");
 }

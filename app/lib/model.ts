@@ -220,6 +220,29 @@ export interface UploadResponse {
     }
 }
 
+export interface CountryResponse {
+    data: {
+        name: string,
+        isoAlpha2: string,
+        isoAlpha3: string,
+        capital: string,
+        dialingCode: string,
+        flag: string,
+        continentCode: number,
+        createdOn: string
+    }
+}
+
+export interface StateResponse {
+    data: {
+        name: string,
+        code: string,
+        postalCode: string,
+        countryCode: string,
+        createdOn: string
+    }
+}
+
 export interface GenericResponse<T> {
     data: {
         page: number;
@@ -232,127 +255,117 @@ export interface GenericResponse<T> {
     }
 }
 
-export interface ApiKeyRequest {
-    publicId: string;
-    name: string;
-    apiKey: 'default';
-    role: 'OPERATOR_API_USER';
-    rateLimitConfig: {
-        remainingTokens: number | 50;
-        capacity: number | 50;
-        refillPeriod: number | 30;
-        refillTimeUnit: string | 'SECOND';
-    }
-}
-
 export interface TenantRequest {
-    "name": string;
-    "schema": string;
-    "serverJwk": string;
-    "logo": string;
-    "organization": {
-        "info": {
-            "name": string;
-            "description": string;
-            "type": string;
-            "regNumber": string;
-            "email": string;
-            "phone": string;
-            "website": string;
-            "address": {
-                "street": string;
-                "city": string;
-                "state": string;
-                "zip": string;
-                "country": "string"
+    name: string;
+    schema: string;
+    serverJwk: string;
+    logo: string;
+    refNumber: string;
+    organizationData: {
+        info: {
+            name: string;
+            description: string;
+            type: string;
+            regNumber: string;
+            email: string;
+            phone: string;
+            website: string; 
+            address: {
+                street: string;
+                city: string;
+                state: string;
+                zip: string;
+                country: string
             }
         },
-        "representative": {
-            "title": string;
-            "role": string;
-            "firstName": string;
-            "lastName": string;
-            "email": string;
-            "phone": string;
-            "department": string;
-            "primaryContact": boolean;
-            "authorizedSignatory": false
+        representative: {
+            title: string;
+            role: string;
+            firstName: string;
+            lastName: string;
+            email: string;
+            phone: string;
+            department: string;
+            primaryContact: boolean;
+            authorizedSignatory: false
         },
-        "programPreference": {
-            "generalCertification": boolean;
-            "advanceCertification": false;
-            "specialistCertification": false;
-            "professionalCertification": false
-            "skillsAssessment": boolean;
-            "specialAccommodation": boolean;
-            "estimatedCandidates": string;
-            "preferredPeriod": string;
-            "preferredExamFormat": string;
+        programPreference: {
+            generalCertification: boolean;
+            advanceCertification: false;
+            specialistCertification: false;
+            professionalCertification: false
+            skillsAssessment: boolean;
+            specialAccommodation: boolean;
+            estimatedCandidates: string;
+            preferredPeriod: string;
+            preferredExamFormat: string;
+            accommodationDetails: string | null;
         },
-        "documents": {
-            "regCertificate": string;
-            "taxCertificate": string;
-            "authorizationLetter": string;
-            "additionalDocuments": string;
+        documents: {
+            regCertificate: string;
+            taxCertificate: string;
+            authorizationLetter: string;
+            additionalDocuments: string;
         }
     } | null
 }
 
 export interface TenantResponse {
     data: {
-        "id": string;
-        "name": string;
-        "schema": string;
-        "status": string;
-        "logo": string;
-        "organizationData": {
-            "info": {
-                "name": string;
-                "description": string;
-                "type": string;
-                "regNumber": string;
-                "email": string;
-                "phone": string;
-                "address": {
-                    "street": string;
-                    "city": string;
-                    "state": string;
-                    "zip": string;
-                    "country": string;
+        id: string;
+        name: string;
+        schema: string;
+        status: string;
+        logo: string;
+        refNumber: string;
+        organizationData: {
+            info: {
+                name: string;
+                description: string;
+                type: string;
+                regNumber: string;
+                email: string;
+                phone: string;
+                address: {
+                    street: string;
+                    city: string;
+                    state: string;
+                    zip: string;
+                    country: string;
                 },
-                "website": string;
+                website: string;
             },
-            "representative": {
-                "title": string;
-                "role": string;
-                "firstName": string;
-                "lastName": string;
-                "email": string;
-                "phone": string;
-                "department": string;
-                "primaryContact": boolean;
-                "authorizedSignatory": true
+            representative: {
+                title: string;
+                role: string;
+                firstName: string;
+                lastName: string;
+                email: string;
+                phone: string;
+                department: string;
+                primaryContact: boolean;
+                authorizedSignatory: true
             },
-            "programPreference": {
-                "generalCertification": boolean;
-                "advanceCertification": boolean;
-                "specialistCertification": boolean;
-                "professionalCertification": boolean;
-                "skillsAssessment": boolean;
-                "specialAccommodation": boolean;
-                "estimatedCandidates": string;
-                "preferredPeriod": string;
-                "preferredExamFormat": string;
+            programPreference: {
+                generalCertification: boolean;
+                advanceCertification: boolean;
+                specialistCertification: boolean;
+                professionalCertification: boolean;
+                skillsAssessment: boolean;
+                specialAccommodation: boolean;
+                estimatedCandidates: string;
+                preferredPeriod: string;
+                preferredExamFormat: string;
             },
-            "documents": {
-                "regCertificate": string;
-                "regVerificationStatus": string;
-                "taxCertificate": string;
-                "taxVerificationStatus": string;
-                "authorizationLetter": string;
-                "authorityVerificationStatus": string;
-                "additionalDocuments": string;
-                "additionalDocsVerificationStatus": string;
+            documents: {
+                regCertificate: string;
+                regVerificationStatus: string;
+                taxCertificate: string;
+                taxVerificationStatus: string;
+                authorizationLetter: string;
+                authorityVerificationStatus: string;
+                additionalDocuments: string;
+                additionalDocsVerificationStatus: string;
             }
         }
     }
@@ -360,14 +373,14 @@ export interface TenantResponse {
 
 export interface TenantDocumentUpdateRequest {
     date: {
-        "regCertificate": string;
-        "taxCertificate": string;
-        "authorizationLetter": string;
-        "additionalDocuments": string;
-        "regVerificationStatus": string;
-        "taxVerificationStatus": string;
-        "authorityVerificationStatus": string;
-        "additionalDocsVerificationStatus": string;
+        regCertificate: string;
+        taxCertificate: string;
+        authorizationLetter: string;
+        additionalDocuments: string;
+        regVerificationStatus: string;
+        taxVerificationStatus: string;
+        authorityVerificationStatus: string;
+        additionalDocsVerificationStatus: string;
     }
 }
 

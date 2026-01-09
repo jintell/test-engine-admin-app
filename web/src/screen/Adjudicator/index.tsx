@@ -1,15 +1,16 @@
 import {type JSX, useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
-import {useAuthStore} from "../../auth/authStore.ts";
+import {useAuthStore} from "@/auth/authStore";
+import Loader from "@/components/Loader/Loader.js";
 
-function checkRole(role: string) {
-    return useAuthStore.getState().user?.profile?.settings?.roles.includes(role);
+function checkRole(role: string, user: any) {
+    return user?.profile?.settings?.role === role;
 }
 
 export const Adjudicator = () : JSX.Element => {
-    // const [isStandard,] = useState<boolean>(checkRole("standard"));
-    const [isTenantAdmin,] = useState<boolean>(checkRole("TENANT_ADMIN"));
-    const [isSAdmin,] = useState<boolean>(checkRole("ADMIN"));
+    const user = useAuthStore.getState().user;
+    const [isTenantAdmin,] = useState<boolean>(checkRole("TENANT_ADMIN", user));
+    const [isAdmin,] = useState<boolean>(checkRole("ADMIN", user));
     const navigate = useNavigate();
 
     // const handleLogout = () => {
@@ -18,10 +19,11 @@ export const Adjudicator = () : JSX.Element => {
 
     useEffect(() => {
         if(isTenantAdmin) navigate('/me', {replace: true});
-        if(isSAdmin) navigate('/admin/dashboard', {replace: true});
-    }, []);
+        if(isAdmin) navigate('/admin/dashboard', {replace: true});
+    }, [isTenantAdmin, isAdmin]);
 
-    return (
-        <></>
-    );
+    return <Loader
+                fullscreen={true}
+                message={"Loading your Sign in component..."}
+                size="md" />
 }

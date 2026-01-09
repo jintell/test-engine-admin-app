@@ -16,7 +16,9 @@ contextBridge.exposeInMainWorld("api", {
         }),
     loadTenant: () => ipcRenderer.invoke("loadTenant"),
     addNewTenant: (payload: TenantRequest) => ipcRenderer.invoke("addTenantUser", payload),
-    updateTenantUser: (payload: TenantUpdateRequest) => ipcRenderer.invoke("updateTenantUser", payload)
+    updateTenantUser: (payload: TenantUpdateRequest) => ipcRenderer.invoke("updateTenantUser", payload),
+    loadCountry: () => ipcRenderer.invoke("loadCountry"),
+    loadStates: (countryCode: string) => ipcRenderer.invoke("loadStates", countryCode)
 } satisfies Window['api']);
 
 

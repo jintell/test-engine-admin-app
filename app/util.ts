@@ -24,6 +24,16 @@ export function ipcMainHandler<Key extends keyof EventPayloadMapping>(
     })
 }
 
+export function ipcMainHandler2<Key extends keyof EventPayloadMapping>(
+    key: Key,
+    handler: () => Promise<any>): any {
+    ipcMain.handle(key, (event) => {
+        // @ts-ignore
+        validateEventFrame(event.senderFrame);
+        return handler();
+    })
+}
+
 export function ipcMainPayloadHandler<Key extends keyof EventPayloadMapping>(
     key: Key,
     handler: ( payload: any) => Promise<any> | any): any {

@@ -1,4 +1,4 @@
-import {useAuthStore} from "../../auth/authStore.ts";
+import {useAuthStore} from "@/auth/authStore.js";
 import {useNavigate} from "react-router-dom";
 
 
@@ -10,7 +10,6 @@ export const Dashboard = () => {
     }
 
     const user = useAuthStore((s: any) => s.user);
-    console.log("user", user);
     return (
         <div>
             <h2>Dashboard</h2>

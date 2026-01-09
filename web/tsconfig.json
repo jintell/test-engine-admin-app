@@ -1,18 +1,22 @@
 {
   "files": [],
   "compilerOptions": {
-    "types": ["../types.d.ts"],
+    "types": ["../types.d.ts", "node"],
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "allowJs": true,
     "checkJs": true,        // enables IntelliSense & inline checking in JS
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
   },
-  //  "include": ["src"],
-  "exclude": ["../app"],
+  "include": ["src", "tailwind.config.ts", "components.json"],
+  "exclude": ["../app", "node_modules"],
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
-  ]
+  ],
 }

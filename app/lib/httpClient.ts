@@ -7,7 +7,7 @@ dotenv.config(); // Loads .env into process.env
 export type HttpMethod = 'get' | 'post' | 'put' | 'patch' | 'delete' | 'head' | 'options';
 
 export interface RequestOptions<T = any> extends AxiosRequestConfig<T> {
-    base?: 'auth' | 'api' | 'apiV1';    // NEW: which base to use
+    base?: 'auth' | 'api' | 'apiV1' | 'apiV2';    // NEW: which base to use
     withAuth?: boolean;                  // default true
     retry?: number;                      // default 2
 }
@@ -100,7 +100,6 @@ export function getAuthToken(): string | null {
 
 export function clearAuthToken() { setAuthToken(null); }
 export async function clearStoredAuthToken() {
-    console.log("clearStoredAuthToken");
     await keytar.deletePassword(SERVICE, ACCOUNT_ACCESS);
     await keytar.deletePassword(SERVICE, ACCOUNT_REFRESH);
     inMemoryToken = null;
@@ -130,11 +129,14 @@ const AUTH_BASE_URL  = process.env.AUTH_BASE_URL  || process.env.API_BASE_URL ||
 const API_BASE_URL   = process.env.API_BASE_URL   || 'https://example.com';
 // @ts-ignore
 const USER_API_BASE_URL = process.env.USER_API_BASE_URL || API_BASE_URL; // default reuse API
+// @ts-ignore
+const LOCATION_API_BASE_URL = process.env.LOCATION_API_BASE_URL || API_BASE_URL; // default reuse API
 
 const BASE_MAP = {
     auth: AUTH_BASE_URL,
     api: API_BASE_URL,
     apiV1: USER_API_BASE_URL,
+    apiV2: LOCATION_API_BASE_URL,
 } as const;
 
 type BaseKey = keyof typeof BASE_MAP;

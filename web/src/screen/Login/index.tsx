@@ -1,13 +1,10 @@
 import {type JSX, useEffect, useState} from "react";
 import { useNavigate } from "react-router-dom";
-import reactLogo from "../../assets/react.svg";
-import "../../index.css";
-import "../../App.css";
-import { useAuthStore } from "../../auth/authStore.ts";
-import {useLoadUser} from "../../hooks/useLoadUser.ts";
+import { useAuthStore } from "@/auth/authStore";
+import {useLoadUser} from "@/hooks/useLoadUser";
 
 export const Login = (): JSX.Element => {
-    const isAuthenticated = useLoadUser();
+    let isAuthenticated = useLoadUser();
     const [count, setCount] = useState(0)
     const login = useAuthStore((s: any) => s.login);
     useAuthStore((s: any) => s.loggedInUser);
@@ -19,64 +16,39 @@ export const Login = (): JSX.Element => {
         await window.auth.loadAuthUrl();
     }
 
-    const testReqResp = async () => {
-        const payload = {
-            name: "test",
-            schema: "test",
-            serverJwk: "test",
-            logo: "test",
-            organization: null
-        }
-
-        window.api.addNewTenant(payload).then((r) => console.log(r));
-    }
-
     useEffect(() => {
-        console.log("login effect isAuthenticated", isAuthenticated);
         if(isAuthenticated) {
             userPermission();
             // Redirect to the attempted page or default dashboard
-            navigate(redirectTo || "/dashboard", { replace: true });
+            navigate(redirectTo || "/decide-route", { replace: true });
+            isAuthenticated = false;
             return;
         }
         window.api.onReceive((profile) => {
             const { user } = profile;
-            console.log("user loaded", user);
 
             if(user) {
                 login(user);
                 userPermission();
                 // Redirect to the attempted page or default dashboard
-                navigate(redirectTo || "/dashboard", {replace: true});
+                navigate(redirectTo || "/decide-route", {replace: true});
             }
         });
     }, [isAuthenticated]);
 
     return (
-        <>
-            <div>
-                <a href="https://react.dev" target="_blank">
-                    <img src={reactLogo} className="logo react" alt="React logo" />
-                </a>
-            </div>
-            <h1>Vite + React</h1>
-            <div className="card">
+        <div className="w-full justify-center py-12 sm:px-6 lg:px-8">
+            <h1 className="w-full text-center text-xl">Vite + React</h1>
+            <div className=" w-full flex justify-center gap-4 mt-4">
                 <button onClick={() => setCount((count) => count + 1)}>
                     count is {count}
                 </button>
-                <p>
-                    Edit <code>src/App.tsx</code> and save to test HMR
-                </p>
-                <button onClick={openUrl}>
+                <button
+                    className="bg-primary text-white px-4 py-2 rounded-md cursor-pointer"
+                    onClick={openUrl}>
                     Login
                 </button>
-                <button onClick={testReqResp}>
-                    Test
-                </button>
             </div>
-            <p className="read-the-docs">
-                Click on the Vite and React logos to learn more
-            </p>
-        </>
+        </div>
     );
 }

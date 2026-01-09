@@ -9,7 +9,6 @@ export const useLoadUser = () => {
     useEffect(() => {
         login().then((r: null) => setIsAuthenticated(r !== null));
     }, []);
-    console.log("isAuthenticated", isAuthenticated);
 
     return isAuthenticated;
 }

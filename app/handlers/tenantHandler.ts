@@ -1,10 +1,10 @@
 import {EventPayloadMapping} from "../../types.js";
-import {ipcMainHandler, ipcMainPayloadHandler} from "../util.js";
+import {ipcMainHandler2, ipcMainPayloadHandler} from "../util.js";
 import {addTenant, getTenant, updateTenant} from "../integration/tenantRoute.js";
 import {TenantRequest, TenantUpdateRequest} from "../lib/model.js";
 
 export const getTenantHandler = <Key extends keyof EventPayloadMapping>(key: Key) => {
-    ipcMainHandler(key, async () => {
+    ipcMainHandler2(key, async () => {
         return await getTenant();
     });
 }

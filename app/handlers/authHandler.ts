@@ -1,4 +1,4 @@
-import {ipcMainHandler, ipcWebContentsSend} from "../util.js";
+import {ipcMainHandler, ipcMainHandler2, ipcWebContentsSend} from "../util.js";
 import {
     exchangeCodeForToken,
     getAuthRoute,
@@ -16,7 +16,7 @@ const PROTOCOL = process.env.PROTOCOL || '';
 let refreshing: Promise<string | undefined>;
 
 export const loadAuthUrlHandler = <Key extends keyof EventPayloadMapping>(key: Key) => {
-    ipcMainHandler(key, async () => {
+    ipcMainHandler2(key, async () => {
         const url: AuthUrlResponse = await getAuthRoute();
         return await shell.openExternal(url as any as string);
     });
@@ -24,15 +24,16 @@ export const loadAuthUrlHandler = <Key extends keyof EventPayloadMapping>(key: K
 
 export const signOutHandler = <Key extends keyof EventPayloadMapping>(
     key: Key) => {
-    ipcMainHandler(key, async () => {
+    ipcMainHandler2(key, async () => {
         const url: string = await signOut();
-        await shell.openExternal(url);
-        return await clearStoredAuthToken();
+        // await shell.openExternal(url);
+        await clearStoredAuthToken();
+        app.quit();
     });
 }
 
 export const userPermissionHandler = <Key extends keyof EventPayloadMapping>(key: Key) => {
-    ipcMainHandler(key, async () => {
+    ipcMainHandler2(key, async () => {
         return await getUserPermission();
     });
 }
@@ -54,7 +55,7 @@ export const loadToken = () => {
 }
 
 export const loadUser = <Key extends keyof EventPayloadMapping>(key: Key) => {
-    ipcMainHandler(key, async () => {
+    ipcMainHandler2(key, async () => {
         const userResp: ProfileAccount = await getUser();
         if (userResp?.data) {
             return {user: userResp?.data};
@@ -134,6 +135,7 @@ const handleDeepLink = <Key extends keyof EventPayloadMapping>(
                 // send it to the renderer
                 if (BrowserWindow.getAllWindows().length > 0) {
                     const wc: WebContents = BrowserWindow.getAllWindows()[0].webContents;
+                    // @ts-ignore
                     ipcWebContentsSend(key, wc, { user });
                 }
             }

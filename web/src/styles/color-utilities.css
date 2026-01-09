@@ -1,0 +1,127 @@
+/* ----------------------------------
+ * Background utilities
+ * ---------------------------------- */
+@utility bg-background {
+    background-color: hsl(var(--background));
+}
+
+@utility bg-foreground {
+    background-color: hsl(var(--foreground));
+}
+
+@utility bg-primary {
+    background-color: hsl(var(--primary));
+}
+
+@utility bg-secondary {
+    background-color: hsl(var(--secondary));
+}
+
+@utility bg-muted {
+    background-color: hsl(var(--muted));
+}
+
+@utility bg-accent {
+    background-color: hsl(var(--accent));
+}
+
+@utility bg-destructive {
+    background-color: hsl(var(--destructive));
+}
+
+/* ----------------------------------
+ * Text utilities
+ * ---------------------------------- */
+@utility text-foreground {
+    color: hsl(var(--foreground));
+}
+
+@utility text-background {
+    color: hsl(var(--background));
+}
+
+@utility text-primary {
+    color: hsl(var(--primary));
+}
+
+@utility text-primary-foreground {
+    color: hsl(var(--primary-foreground));
+}
+
+@utility text-secondary {
+    color: hsl(var(--secondary));
+}
+
+@utility text-secondary-foreground {
+    color: hsl(var(--secondary-foreground));
+}
+
+@utility text-muted {
+    color: hsl(var(--muted));
+}
+
+@utility text-muted-foreground {
+    color: hsl(var(--muted-foreground));
+}
+
+@utility text-accent {
+    color: hsl(var(--accent));
+}
+
+@utility text-accent-foreground {
+    color: hsl(var(--accent-foreground));
+}
+
+@utility text-destructive {
+    color: hsl(var(--destructive));
+}
+
+@utility text-destructive-foreground {
+    color: hsl(var(--destructive-foreground));
+}
+
+/* ----------------------------------
+ * Border utilities
+ * ---------------------------------- */
+@utility border-border {
+    border-color: hsl(var(--border));
+}
+
+@utility border-input {
+    border-color: hsl(var(--input));
+}
+
+@utility border-primary {
+    border-color: hsl(var(--primary));
+}
+
+@utility border-secondary {
+    border-color: hsl(var(--secondary));
+}
+
+@utility border-muted {
+    border-color: hsl(var(--muted));
+}
+
+@utility border-accent {
+    border-color: hsl(var(--accent));
+}
+
+@utility border-destructive {
+    border-color: hsl(var(--destructive));
+}
+
+/* ----------------------------------
+ * Ring utilities
+ * ---------------------------------- */
+@utility ring-ring {
+    --tw-ring-color: hsl(var(--ring));
+}
+
+@utility ring-primary {
+    --tw-ring-color: hsl(var(--primary));
+}
+
+@utility ring-destructive {
+    --tw-ring-color: hsl(var(--destructive));
+}
